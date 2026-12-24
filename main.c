@@ -11,6 +11,7 @@
 #include "extra/threads.h"
 #include "extra/diag.h"
 #include "devmgr/devmgr.h"
+#include "net/driver.h"
 
 #include "nic.h"
 
@@ -111,7 +112,7 @@ void nic_new_packet(const struct nic *n, const void *data, size_t length){
 		.length = length,
 	};
 	memcpy(p.nd.data, data, length);
-	if(!ipc_reply(net_cap, &p, sizeof(net_data) + length, NULL, 0)){
+	if(!net_give_packet(net_cap, &p.nd)){
 		printf("VIRTIO-NET: couldn't give net a packet\n");
 	}
 }
